@@ -8,7 +8,6 @@ import {
 } from 'react-native';
 import { COLORS } from '../constants/colors';
 
-// Annual return rate assumption for projection (12% p.a. for digital gold SIP)
 const ANNUAL_RETURN_RATE = 0.12;
 
 interface FormField {
@@ -51,7 +50,6 @@ const DynamicForm = ({ data }: Props) => {
 
   const handleFieldChange = useCallback((label: string, value: string) => {
     setFormValues(prev => ({ ...prev, [label]: value }));
-    // Reset result when input changes
     setProjectedReturn(null);
   }, []);
 

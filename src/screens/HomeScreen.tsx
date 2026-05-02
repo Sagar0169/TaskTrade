@@ -15,8 +15,8 @@ import { startGoldPriceUpdates } from '../services/socket';
 import { FEATURE_FLAG_MAP } from '../constants/featureFlagMap';
 import { isFeatureEnabled } from '../utils/featureFlags';
 import SkeletonLoader from '../components/SkeletonLoader';
-import StickyCTA from '../components/StickyCTA';
 import { getHomeCache, saveHomeCache } from '../utils/cache';
+import { trackEvent } from '../services/analytics';
 
 type ScreenData = {
   screen: {
@@ -32,13 +32,12 @@ const HomeScreen = () => {
   const [screenData, setScreenData] = useState<ScreenData | null>(null);
   const [isOffline, setIsOffline] = useState(false);
   const { setLiveGoldData } = useStore();
-
+  trackEvent('HOME_SCREEN_VIEWED');
   const loadScreen = useCallback(async () => {
     try {
       const response = await fetchHomeScreen();
       setScreenData(response as ScreenData);
       setIsOffline(false);
-      // Persist to AsyncStorage for offline fallback
       await saveHomeCache(response);
     } catch (error) {
       console.warn('[HomeScreen] API failed, loading cache:', error);
@@ -54,8 +53,6 @@ const HomeScreen = () => {
 
   useEffect(() => {
     loadScreen();
-
-    // Wire up simulated WebSocket — returns cleanup fn to prevent memory leak
     const stopUpdates = startGoldPriceUpdates(data => {
       setLiveGoldData(data);
     });
@@ -71,7 +68,6 @@ const HomeScreen = () => {
     );
   }
 
-  // Graceful empty state
   if (!screenData) {
     return (
       <View style={styles.errorContainer}>
@@ -85,7 +81,6 @@ const HomeScreen = () => {
 
   const featureFlags = screenData.screen?.feature_flags ?? {};
 
-  // Filter components by feature flags
   const filteredComponents = (screenData.screen?.components ?? []).filter(
     component => {
       const flagKey = FEATURE_FLAG_MAP[component.type];
@@ -94,13 +89,10 @@ const HomeScreen = () => {
     },
   );
 
-  // Separate sticky CTA from scroll list — it should overlay, not scroll
   const scrollComponents = filteredComponents;
-  const stickyComponent = filteredComponents.find(c => c.type === 'sticky_cta');
 
   return (
     <View style={styles.root}>
-      {/* Offline banner */}
       {isOffline && (
         <View style={styles.offlineBanner}>
           <Text style={styles.offlineText}>
@@ -115,7 +107,6 @@ const HomeScreen = () => {
         renderItem={({ item }) => <Renderer component={item} />}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
-        // Performance
         removeClippedSubviews
         maxToRenderPerBatch={8}
         windowSize={10}
