@@ -1,0 +1,154 @@
+{
+  "screen": {
+    "screen_id": "home_dashboard_v1",
+    "version": "1.0.0",
+
+    "feature_flags": {
+      "show_wallet_section": true,
+      "show_recommendation_section": true,
+      "enable_live_gold_rate": true
+    },
+
+    "components": [
+      {
+        "type": "header",
+        "data": {
+          "greeting": "Good Morning",
+          "user_name": "Sagar",
+          "profile_icon": "👤",
+          "notification_icon": "🔔"
+        }
+      },
+      {
+        "type": "gold_rate_banner",
+        "data": {
+          "title": "Today's Gold Rate",
+          "price": "₹9,245 / gram",
+          "change": "+75",
+          "updated_at": "10:30 AM",
+          "cta_text": "Buy Now"
+        }
+      },
+      {
+        "type": "investment_cards",
+        "data": {
+          "items": [
+            {
+              "title": "Start SIP",
+              "description": "Invest monthly with discipline",
+              "icon": "📈",
+              "cta": "Start Now"
+            },
+
+            {
+              "title": "One-Time Buy",
+              "description": "Instant purchase of digital gold",
+              "icon": "🪙",
+              "cta": "Buy Gold"
+            },
+
+            {
+              "title": "Gold Wallet",
+              "description": "Track your gold savings",
+              "icon": "👛",
+              "cta": "Open Wallet"
+            }
+          ]
+        }
+      },
+
+      {
+        "type": "banner_carousel",
+        "data": {
+          "items": [
+            {
+              "title": "Festival Gold Offer",
+              "redirect_url": "/offers/festival"
+            },
+
+            {
+              "title": "Zero Making Charges",
+              "redirect_url": "/offers/zero-making"
+            },
+
+            {
+              "title": "Start SIP Today",
+              "redirect_url": "/sip/start"
+            }
+          ]
+        }
+      },
+      {
+        "type": "recommended_products",
+        "data": {
+          "items": [
+            {
+              "name": "Gold Growth Fund",
+              "image": "📊",
+              "returns": "12% Returns",
+              "risk": "Low Risk",
+              "cta": "Invest Now"
+            },
+
+            {
+              "name": "Safe Gold SIP",
+              "image": "🪙",
+              "returns": "9% Returns",
+              "risk": "Very Low Risk",
+              "cta": "Start SIP"
+            }
+          ]
+        }
+      },
+
+      {
+        "type": "dynamic_form",
+        "data": {
+          "title": "Calculate Investment",
+          "cta": "Calculate Returns",
+
+          "fields": [
+            {
+              "type": "input",
+              "label": "Investment Amount",
+              "placeholder": "Enter amount"
+            },
+
+            {
+              "type": "dropdown",
+              "label": "Investment Duration",
+              "options": ["6 Months", "12 Months", "24 Months", "36 Months"]
+            }
+          ]
+        }
+      },
+      {
+        "type": "faq_section",
+        "data": {
+          "items": [
+            {
+              "question": "Is digital gold safe?",
+              "answer": "Yes, it is backed by physical gold."
+            },
+
+            {
+              "question": "Can I redeem physical gold?",
+              "answer": "Yes, redemption is available."
+            }
+          ]
+        }
+      },
+      {
+        "type": "gold_trend_chart",
+        "data": {}
+      },
+
+      {
+        "type": "sticky_cta",
+        "data": {
+          "text": "Start Investment"
+        }
+      }
+    ]
+  }
+}
