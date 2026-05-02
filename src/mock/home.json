@@ -5,7 +5,7 @@
 
     "feature_flags": {
       "show_wallet_section": true,
-      "show_recommendation_section": true,
+      "show_recommendation_section": false,
       "enable_live_gold_rate": true
     },
 

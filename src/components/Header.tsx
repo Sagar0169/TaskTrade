@@ -29,8 +29,7 @@ const Header = ({ data }: any) => {
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 20,
-    paddingTop: 10,
-    marginBottom: 10,
+    paddingVertical: 10,
   },
 
   topRow: {
